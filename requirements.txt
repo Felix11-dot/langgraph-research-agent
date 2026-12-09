@@ -1,0 +1,17 @@
+# Core (tested with Python 3.10–3.13)
+langgraph>=1.0,<2
+langgraph-checkpoint-sqlite>=2.0
+langchain-core>=1.0
+langchain>=1.0          # init_chat_model() for optional LLM mode
+pydantic>=2.7
+rich>=13.7              # terminal UI
+python-dotenv>=1.0      # loads .env if present
+
+# Tests
+pytest>=8
+
+# ---------------------------------------------------------------------------
+# Optional: install ONE provider package to enable LLM reasoning (LLM_MODEL=...)
+# langchain-openai>=1.0          # LLM_MODEL=openai:gpt-4o-mini
+# langchain-google-genai>=2.0    # LLM_MODEL=google_genai:gemini-2.0-flash
+# langchain-anthropic>=1.0       # LLM_MODEL=anthropic:claude-3-5-haiku-latest

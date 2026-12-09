@@ -1,0 +1,92 @@
+[
+  {
+    "title": "LangGraph adoption in production agent systems",
+    "url": "sim://web/langgraph-production-adoption",
+    "snippet": "Teams adopting LangGraph in production cite durable execution, checkpointing and human-in-the-loop interrupts as the main reasons for choosing it. A common pattern is to start with a simple ReAct agent and later replace it with an explicit graph once more control over routing is needed."
+  },
+  {
+    "title": "Recent trends in agent frameworks",
+    "url": "sim://web/agent-framework-trends",
+    "snippet": "Recent trends in agent frameworks include a shift from free-form autonomous loops toward controllable, graph-based workflows, standard tool protocols such as the Model Context Protocol, and built-in evaluation and tracing. Developers increasingly combine deterministic steps with model-driven decisions."
+  },
+  {
+    "title": "LangGraph vs CrewAI: choosing an agent framework",
+    "url": "sim://web/langgraph-vs-crewai",
+    "snippet": "LangGraph gives developers low-level control over state, branching and persistence, which suits complex or long-running workflows. CrewAI offers a faster start through role-based agents and tasks but less control over the exact execution path. Many teams prototype in CrewAI and move to LangGraph when they need custom control flow."
+  },
+  {
+    "title": "Why agents get stuck in loops and how to prevent it",
+    "url": "sim://web/agent-loop-prevention",
+    "snippet": "Agents loop when the stopping condition is unclear or a tool keeps returning unhelpful results. Effective safeguards are a maximum iteration count, a recursion limit in the graph runtime, an explicit evaluator step that decides whether results are sufficient, and fallbacks when a tool fails repeatedly."
+  },
+  {
+    "title": "Checkpointing and memory for conversational agents",
+    "url": "sim://web/agent-checkpointing-memory",
+    "snippet": "Persisting agent state with a checkpointer keyed by a thread identifier lets a conversation resume after a restart. SQLite checkpointers are convenient for local development, while PostgreSQL checkpointers are preferred for multi-user production deployments."
+  },
+  {
+    "title": "Latest developments in retrieval-augmented generation",
+    "url": "sim://web/rag-latest-developments",
+    "snippet": "Latest developments in RAG include hybrid search that blends BM25 with dense embeddings, re-ranking models, agentic RAG where an agent decides when and what to retrieve, and graph-based retrieval that links entities across documents."
+  },
+  {
+    "title": "Evaluating RAG systems",
+    "url": "sim://web/evaluating-rag",
+    "snippet": "RAG evaluation typically measures context relevance, answer faithfulness to the retrieved context and answer relevance to the question. Small curated test sets with expected sources are often more useful than large generic benchmarks."
+  },
+  {
+    "title": "AI in manufacturing: current trends",
+    "url": "sim://web/ai-manufacturing-trends",
+    "snippet": "Current trends in AI for manufacturing include predictive maintenance, computer-vision quality inspection, demand forecasting and AI agents that operate on top of ERP, MES and WMS data to automate routine planning and reporting tasks."
+  },
+  {
+    "title": "Predictive maintenance explained",
+    "url": "sim://web/predictive-maintenance",
+    "snippet": "Predictive maintenance uses sensor data such as vibration, temperature and current to estimate when equipment is likely to fail, so maintenance can be scheduled before a breakdown. It reduces unplanned downtime compared with reactive or fixed-interval maintenance."
+  },
+  {
+    "title": "Automating purchase orders with AI agents",
+    "url": "sim://web/ai-purchase-order-automation",
+    "snippet": "AI agents can monitor inventory levels, detect when stock falls below reorder points, draft purchase orders with preferred suppliers and route them for human approval above a spending threshold, reducing manual data entry in procurement."
+  },
+  {
+    "title": "Tool calling reliability tips",
+    "url": "sim://web/tool-calling-reliability",
+    "snippet": "To make tool calling reliable, keep tool descriptions specific, validate arguments with a schema, cap the number of tools exposed at once, and return structured errors the model can act on rather than raising unhandled exceptions."
+  },
+  {
+    "title": "Model Context Protocol overview",
+    "url": "sim://web/model-context-protocol",
+    "snippet": "The Model Context Protocol is an open standard for connecting AI applications to external tools and data sources through a common client-server interface, so a tool written once can be reused across different agent frameworks and model providers."
+  },
+  {
+    "title": "Vector database market overview",
+    "url": "sim://web/vector-db-market",
+    "snippet": "The vector database market has grown alongside RAG adoption. General-purpose databases such as PostgreSQL now offer vector extensions, which lets teams avoid running a separate system for small and medium workloads."
+  },
+  {
+    "title": "Multi-agent research assistants",
+    "url": "sim://web/multi-agent-research-assistants",
+    "snippet": "Research assistants built as agents usually separate planning, searching and writing. A planner decomposes the question into sub-questions, a researcher gathers evidence with search tools, and a writer synthesises a cited answer, sometimes with a reviewer that checks coverage."
+  },
+  {
+    "title": "Prompt engineering basics",
+    "url": "sim://web/prompt-engineering-basics",
+    "snippet": "Effective prompts state the task clearly, provide relevant context, give examples of the desired output and specify the format. For agents, system prompts should also describe available tools and when to use them."
+  },
+  {
+    "title": "Hallucination in large language models",
+    "url": "sim://web/llm-hallucination",
+    "snippet": "Hallucination is when a language model produces fluent but unsupported or false statements. Grounding answers in retrieved sources, asking the model to cite evidence and allowing it to say it does not know all reduce hallucination."
+  },
+  {
+    "title": "How predictive maintenance works",
+    "url": "sim://web/how-predictive-maintenance-works",
+    "snippet": "Predictive maintenance works by streaming sensor readings from machines into a data platform, building a baseline of normal behaviour, and using statistical or machine-learning models to detect anomalies and forecast remaining useful life. Alerts then trigger work orders before the predicted failure."
+  },
+  {
+    "title": "Benefits and limitations of predictive maintenance",
+    "url": "sim://web/predictive-maintenance-benefits-limitations",
+    "snippet": "The benefits of predictive maintenance are less unplanned downtime, longer equipment life and lower spare-parts inventory. Its limitations are the upfront cost of sensors and data infrastructure, the need for historical failure data to train models, and false alarms when models are poorly tuned."
+  }
+]

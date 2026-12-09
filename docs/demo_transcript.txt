@@ -1,0 +1,190 @@
+Demo thread: demo-3013   checkpoints: demo_checkpoints.sqlite   reasoning: offline   web: simulated
+
+─────────────────────────────────────── 1 · Multi-step research query ────────────────────────────────────────
+  ▸ intake     intent=new_topic  mode=offline  → planner
+  ▸ planner    plan: LangGraph and how it manages state for AI agents; What is LangGraph?; How does LangGraph 
+work?
+      → research
+  ▸ researcher pass 1:
+      🔧 search_documents(query=“LangGraph and how it manages state for AI agents”) → ok, 3 results
+      🔧 search_documents(query=“What is LangGraph?”) → ok, 3 results
+      🔧 search_documents(query=“How does LangGraph work?”) → ok, 3 results
+  ▸ evaluator  coverage sufficient (or iteration limit reached) → respond
+  ▸ responder  answer_mode=researched
+╭────────────────────────────────────────── 🤖 Research Assistant ───────────────────────────────────────────╮
+│  Here is what I found on LangGraph:                                                                        │
+│  LangGraph and how it manages state for AI agents                                                          │
+│   • Invoking the graph again with the same thread_id resumes the conversation with all previous state,     │
+│     which gives an agent multi-turn memory. [1]                                                            │
+│   • LangGraph persists state through checkpointers. [1]                                                    │
+│  What is LangGraph?                                                                                        │
+│   • LangGraph is an open-source library from the LangChain team for building stateful, multi-step          │
+│     applications with large language models. [2]                                                           │
+│   • This makes LangGraph well suited to agents that loop, branch, retry and call tools. [2]                │
+│  How does LangGraph work?                                                                                  │
+│   • A LangGraph application is defined with a StateGraph. [3]                                              │
+│   • Each node receives the current state and returns a partial update, which LangGraph merges into the     │
+│     state. [3]                                                                                             │
+│  Sources                                                                                                   │
+│   • [1] LangGraph — State persistence and memory — kb://langgraph.md#state-persistence-and-memory          │
+│   • [2] LangGraph — Overview — kb://langgraph.md#overview                                                  │
+│   • [3] LangGraph — How it works — kb://langgraph.md#how-it-works                                          │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+───────────────────────── 2 · Follow-up using a pronoun — resolved from saved state ──────────────────────────
+  ▸ intake     intent=follow_up  mode=offline  rewritten → “What are LangGraph's main limitations?”  → planner
+  ▸ planner    plan: What are LangGraph's main limitations?
+      → research
+  ▸ researcher pass 1:
+      🔧 search_documents(query=“What are LangGraph's main limitations?”) → ok, 3 results
+  ▸ evaluator  coverage sufficient (or iteration limit reached) → respond
+  ▸ responder  answer_mode=researched
+╭────────────────────────────────────────── 🤖 Research Assistant ───────────────────────────────────────────╮
+│  Here is what I found on LangGraph:                                                                        │
+│  What are LangGraph's main limitations?                                                                    │
+│   • LangGraph has a steeper learning curve than simple chains because developers must design the state     │
+│     schema and routing logic themselves. [4]                                                               │
+│   • Graphs with many cycles can become hard to reason about, and an agent can loop forever unless          │
+│     iteration limits or a recursion limit are set. [4]                                                     │
+│  Sources                                                                                                   │
+│   • [4] LangGraph — Limitations — kb://langgraph.md#limitations                                            │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+───────────────────────────── 3 · Follow-up answered from memory — no tool calls ─────────────────────────────
+  ▸ intake     intent=follow_up  mode=offline  rewritten → “How does LangGraph persist state?”  → planner
+  ▸ planner    plan: How does LangGraph persist state?
+      → memory
+  ▸ responder  answer_mode=memory
+╭────────────────────────────────────────── 🤖 Research Assistant ───────────────────────────────────────────╮
+│  Here is what I found on LangGraph:                                                                        │
+│  How does LangGraph persist state?                                                                         │
+│   • LangGraph persists state through checkpointers. [1]                                                    │
+│   • When a graph is compiled with a checkpointer such as MemorySaver, SqliteSaver or PostgresSaver, a      │
+│     snapshot of the state is saved after every step and keyed by a thread_id. [1]                          │
+│  ▌ ℹ️ Answered from research gathered earlier in this conversation — no new tool calls were needed.        │
+│  Sources                                                                                                   │
+│   • [1] LangGraph — State persistence and memory — kb://langgraph.md#state-persistence-and-memory          │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+────────────────────────────── 4 · Topic shift that builds on earlier research ───────────────────────────────
+  ▸ intake     intent=follow_up  mode=offline  rewritten → “How does CrewAI compare with LangGraph?”  → 
+planner
+  ▸ planner    plan: What is CrewAI?; What is LangGraph?; How does CrewAI compare with LangGraph?
+      → research (reused memory for 2)
+  ▸ researcher pass 1:
+      🔧 search_documents(query=“How does CrewAI compare with LangGraph?”) → ok, 3 results
+      🔧 web_search(query=“How does CrewAI compare with LangGraph?”) → ok, 2 results via simulated
+  ▸ evaluator  coverage sufficient (or iteration limit reached) → respond
+  ▸ responder  answer_mode=researched
+╭────────────────────────────────────────── 🤖 Research Assistant ───────────────────────────────────────────╮
+│  Here is what I found on CrewAI:                                                                           │
+│  What is CrewAI?                                                                                           │
+│   • CrewAI focuses on role-based crews where agents are described by a role, goal and backstory, which     │
+│     makes simple collaborations quick to set up. [5]                                                       │
+│   • LangGraph is lower level: it exposes the state and the graph explicitly, which gives more control      │
+│     over branching, persistence and error handling at the cost of more code. [5]                           │
+│  What is LangGraph?                                                                                        │
+│   • LangGraph persists state through checkpointers. [1]                                                    │
+│   • A LangGraph application is defined with a StateGraph. [3]                                              │
+│  How does CrewAI compare with LangGraph?                                                                   │
+│   • LangGraph gives developers low-level control over state, branching and persistence, which suits        │
+│     complex or long-running workflows. [6]                                                                 │
+│   • Many teams prototype in CrewAI and move to LangGraph when they need custom control flow. [6]           │
+│  ▌ ℹ️ Reused earlier findings for 2 sub-question(s); researched the rest.                                  │
+│  Sources                                                                                                   │
+│   • [1] LangGraph — State persistence and memory — kb://langgraph.md#state-persistence-and-memory          │
+│   • [3] LangGraph — How it works — kb://langgraph.md#how-it-works                                          │
+│   • [5] Multi-Agent Systems — CrewAI compared with LangGraph —                                             │
+│     kb://multi_agent_systems.md#crewai-compared-with-langgraph                                             │
+│   • [6] [Simulated web] LangGraph vs CrewAI: choosing an agent framework — sim://web/langgraph-vs-crewai   │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+──────────────────── 5 · Simulated restart: new agent + new DB connection, same thread_id ────────────────────
+              Persisted state — thread 'demo-3013'              
+┏━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ field              ┃ value                                   ┃
+┡━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ turns              │ 4                                       │
+│ current topic      │ CrewAI                                  │
+│ topics researched  │ LangGraph, CrewAI                       │
+│ messages           │ 8                                       │
+│ findings in memory │ 8                                       │
+│ sources            │ 6                                       │
+│ tool calls (total) │ 6                                       │
+│ last plan          │ What is CrewAI?                         │
+│                    │ What is LangGraph?                      │
+│                    │ How does CrewAI compare with LangGraph? │
+└────────────────────┴─────────────────────────────────────────┘
+  ▸ intake     intent=meta  mode=offline  → responder
+  ▸ responder  answer_mode=meta
+╭────────────────────────────────────────── 🤖 Research Assistant ───────────────────────────────────────────╮
+│  So far we've researched: LangGraph, CrewAI over 4 turn(s).                                                │
+│  Your questions:                                                                                           │
+│   • Research LangGraph and how it manages state for AI agents                                              │
+│   • What are its main limitations?                                                                         │
+│   • How does it persist state?                                                                             │
+│   • What about CrewAI?                                                                                     │
+│  Tool calls made: 6 (search_documents: 5, web_search: 1)                                                   │
+│  Sources cited so far:                                                                                     │
+│   • [1] LangGraph — State persistence and memory — kb://langgraph.md#state-persistence-and-memory          │
+│   • [2] LangGraph — Overview — kb://langgraph.md#overview                                                  │
+│   • [3] LangGraph — How it works — kb://langgraph.md#how-it-works                                          │
+│   • [4] LangGraph — Limitations — kb://langgraph.md#limitations                                            │
+│   • [5] Multi-Agent Systems — CrewAI compared with LangGraph —                                             │
+│     kb://multi_agent_systems.md#crewai-compared-with-langgraph                                             │
+│   • [6] [Simulated web] LangGraph vs CrewAI: choosing an agent framework — sim://web/langgraph-vs-crewai   │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+─────────────── 6a · Error handling: web search outage (injected) — agent degrades gracefully ────────────────
+  ▸ intake     intent=new_topic  mode=offline  → planner
+  ▸ planner    plan: What are the latest developments in retrieval-augmented generation?; What is 
+retrieval-augmented generation?; How does retrieval-augmented generation work?
+      → research
+  ▸ researcher pass 1:
+      🔧 search_documents(query=“What are the latest developments in retrieval-augmented generation?”) → ok, 3
+results
+      🔧 web_search(query=“What are the latest developments in retrieval-augmented generation?”) → FAILED 
+InjectedFault: simulated outage of web_search (attempt 2), 0 results after 2 attempts
+      🔧 search_documents(query=“What is retrieval-augmented generation?”) → ok, 3 results
+      🔧 search_documents(query=“How does retrieval-augmented generation work?”) → ok, 3 results
+  ▸ evaluator  gaps found in 1 sub-question(s) → research again
+  ▸ researcher pass 2:
+      🔧 search_documents(query=“retrieval-augmented generation latest development”) → ok, 3 results
+      🔧 web_search(query=“retrieval-augmented generation latest development”) → FAILED InjectedFault: 
+simulated outage of web_search (attempt 2), 0 results after 2 attempts
+  ▸ evaluator  coverage sufficient (or iteration limit reached) → respond
+  ▸ responder  answer_mode=researched
+╭────────────────────────────────────────── 🤖 Research Assistant ───────────────────────────────────────────╮
+│  Here is what I found on retrieval-augmented generation:                                                   │
+│  What are the latest developments in retrieval-augmented generation?                                       │
+│   • I could not find reliable evidence for this in the available sources.                                  │
+│  What is retrieval-augmented generation?                                                                   │
+│   • Retrieval-augmented generation, or RAG, is a technique that improves language model answers by         │
+│     retrieving relevant documents at query time and passing them to the model as context. [7]              │
+│   • A retrieval-augmented generation (RAG) pipeline has two phases. [8]                                    │
+│  How does retrieval-augmented generation work?                                                             │
+│   • During indexing, documents are split into chunks, converted into embeddings or keyword indexes, and    │
+│     stored. [8]                                                                                            │
+│   • During querying, the user question is used to retrieve the most relevant chunks, which are inserted    │
+│     into the prompt so the model can generate an answer grounded in them. [8]                              │
+│  ▌ ℹ️ Evidence was thin for 1 sub-question(s) after 2 research pass(es); consider a live web backend       │
+│  ▌ for broader coverage.                                                                                   │
+│  ▌ ℹ️ Tool 'web_search' failed for "What are the latest developments in retrieval-augmented                │
+│  ▌ generation?": InjectedFault: simulated outage of web_search (attempt 2). Continued with the             │
+│  ▌ remaining sources.                                                                                      │
+│  ▌ ℹ️ Tool 'web_search' failed for "retrieval-augmented generation latest development": InjectedFault:     │
+│  ▌ simulated outage of web_search (attempt 2). Continued with the remaining sources.                       │
+│  Sources                                                                                                   │
+│   • [7] Retrieval-Augmented Generation (RAG) — Overview — kb://retrieval_augmented_generation.md#overview  │
+│   • [8] Retrieval-Augmented Generation (RAG) — How RAG works —                                             │
+│     kb://retrieval_augmented_generation.md#how-rag-works                                                   │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+────────────────────────────────────── 6b · Error handling: empty input ──────────────────────────────────────
+  ▸ intake     intent=invalid  mode=offline  → responder
+  ▸ responder  answer_mode=error
+╭────────────────────────────────────────── 🤖 Research Assistant ───────────────────────────────────────────╮
+│  ⚠️ Please enter a research topic or question (the input was empty or had no words).                       │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+─────────────────────────────────────────────── Demo complete ────────────────────────────────────────────────
+Resume this conversation any time:  python main.py --db demo_checkpoints.sqlite --thread demo-3013

@@ -1,0 +1,37 @@
+flowchart TD
+    U([User message + thread_id]) --> I
+
+    subgraph G["LangGraph StateGraph · ResearchState"]
+        I["<b>intake</b><br/>validate input · reset turn fields<br/>classify intent · resolve follow-ups"]
+        P["<b>planner</b><br/>decompose into ≤3 sub-questions<br/>reuse memory per sub-question"]
+        R["<b>researcher</b><br/>choose tools (function calling)<br/>execute in parallel · collect findings"]
+        E["<b>evaluator</b><br/>reflection: is every<br/>sub-question covered?"]
+        S["<b>responder</b><br/>cited answer · sources list<br/>commit findings to memory"]
+
+        I -- "new topic / follow-up" --> P
+        I -. "invalid input · meta question<br/>(e.g. 'what sources did you use?')" .-> S
+        P -- "gaps to research" --> R
+        P -. "all answerable from memory" .-> S
+        R --> E
+        E -. "gaps remain & iteration < max" .-> R
+        E -- "covered or limit reached" --> S
+    end
+
+    S --> A([Answer with citations])
+
+    subgraph T["Tool layer · executor.py"]
+        X["Tool executor<br/>schema validation · timeout<br/>retry · parallel · audit log"]
+        D[("search_documents<br/>BM25 over local KB")]
+        W[("web_search<br/>Tavily → Wikipedia → simulated")]
+        X --> D
+        X --> W
+    end
+    R <--> X
+
+    C[("SqliteSaver checkpointer<br/>state saved after every node,<br/>keyed by thread_id")]
+    G <-. "load / save state" .-> C
+
+    classDef node fill:#eef2ff,stroke:#4f46e5,color:#111;
+    classDef store fill:#ecfdf5,stroke:#059669,color:#111;
+    class I,P,R,E,S node;
+    class D,W,C store;
